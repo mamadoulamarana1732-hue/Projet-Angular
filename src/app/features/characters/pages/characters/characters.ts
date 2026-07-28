@@ -17,6 +17,7 @@ export class Characters implements OnInit {
   readonly infos = signal<InfoResponse>({} as InfoResponse);
   currentPage = signal(1);
   totalPage = signal(0);
+  
 
   ngOnInit() {
     // Method 1 : Do everything in the service
@@ -40,4 +41,5 @@ export class Characters implements OnInit {
     this.currentPage.set(page);
     this.characterService.getCharactersFromService(page).subscribe();
   }
+ 
 }

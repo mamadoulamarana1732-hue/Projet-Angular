@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { Character } from '../../types/character.type';
 import { NgClass } from '@angular/common';
 
@@ -10,4 +10,10 @@ import { NgClass } from '@angular/common';
 })
 export class CharacterCard {
   character = input.required<Character>();
+   currentPage = signal(1);
+   searchTerm = signal('');
+   onSearchChange(value: string): void {
+    this.searchTerm.set(value);
+    this.currentPage.set(1);
+  }
 }
