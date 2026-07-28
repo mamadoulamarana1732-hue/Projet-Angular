@@ -55,6 +55,16 @@
       Naviguez à travers les dimensions et retrouvez toutes les informations de l'univers de Rick &
       Morty dans une interface moderne inspirée des portails interdimensionnels.
     </p>
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <input
+      type="search"
+      class="form-control"
+      style="max-width: 300px;"
+      placeholder="Rechercher un article..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearchChange($event)"
+    >
+  </div>
 
     <div class="mt-12 flex flex-wrap justify-center gap-6">
       <a
